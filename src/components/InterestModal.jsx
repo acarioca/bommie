@@ -5,7 +5,7 @@ import InterestForm from './InterestForm'
   Register-interest pop-up. Uses the native <dialog> element, so focus is held inside,
   Esc closes it and the page behind is inert. Bottom sheet on phones, centred card above.
 */
-export default function InterestModal({ open, onClose, details, productName }) {
+export default function InterestModal({ open, onClose, details }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -52,12 +52,12 @@ export default function InterestModal({ open, onClose, details, productName }) {
           </svg>
         </button>
 
-        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-seaglass-dark mb-3">{productName || 'Coming soon'}</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-seaglass-dark mb-3">First drop</p>
         <h2 id="interest-modal-title" className="font-display text-3xl sm:text-4xl text-driftwood font-medium leading-tight mb-3 pr-8">
           Register your interest
         </h2>
         <p className="text-driftwood-light leading-relaxed mb-6">
-          Be the first to know when {productName || 'Bommie'} drops, with <span className="font-semibold text-driftwood">10% off</span> for early
+          Be the first to know when Bommie drops, with <span className="font-semibold text-driftwood">10% off</span> for early
           sign-ups.
         </p>
         {details && (

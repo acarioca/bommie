@@ -44,34 +44,14 @@ const sizes = [
   { id: 'lxl', label: 'L / XL', fit: '175 cm and up' },
 ]
 
-/*
-  Two versions. Water-Resistant is on sale (Stripe links above); Waterproof is taking
-  expressions of interest until it launches. Copy supplied by Bommie.
-*/
-const versions = [
-  {
-    id: 'resistant',
-    name: 'Bommie Water-Resistant',
-    short: 'Water-Resistant',
-    status: 'Available now',
-    available: true,
-    blurb: 'Change anywhere, stay comfortable.',
-    pitch:
-      'A soft, lightweight change robe that’s waterproof, packs into a bag and works as a cover for cars and cafés. Built for the everyday.',
-    perks: ['Soft & lightweight', 'Waterproof', 'Packs into a bag', 'Car & café seat cover'],
-  },
-  {
-    id: 'waterproof',
-    name: 'Bommie Waterproof',
-    short: 'Waterproof',
-    status: 'Coming soon',
-    available: false,
-    blurb: 'Beach to car, and your car stays dry.',
-    pitch:
-      'Fully waterproof, so you can walk straight from the surf to your seat without a drop on the upholstery. It’s a change robe, a seat protector, and a bag in one. Built for the storm.',
-    perks: ['Fully waterproof', 'Car seat protector', 'Change robe, seat cover & bag', 'Built for the storm'],
-  },
-]
+// The Bommie: one product
+const product = {
+  name: 'The Bommie',
+  blurb: 'Change anywhere, stay comfortable.',
+  pitch:
+    'A soft, lightweight change robe that’s waterproof, packs into a bag and works as a cover for cars and cafés. Built for the everyday.',
+  perks: ['Soft & lightweight', 'Waterproof', 'Packs into a bag', 'Car & café seat cover'],
+}
 
 function OptionLabel({ children, value }) {
   return (
@@ -83,23 +63,19 @@ function OptionLabel({ children, value }) {
 }
 
 export default function ProductConfigurator() {
-  const [versionId, setVersionId] = useState('resistant')
   const [colourId, setColourId] = useState(colours[0].id)
   const [sizeId, setSizeId] = useState('lxl')
   const [addInitials, setAddInitials] = useState(false)
   const [initials, setInitials] = useState('')
   const [interestOpen, setInterestOpen] = useState(false)
 
-  const version = versions.find((v) => v.id === versionId)
   const colour = colours.find((c) => c.id === colourId)
   const size = sizes.find((s) => s.id === sizeId)
   const showInitials = addInitials && initials.length > 0
   const price = BASE_PRICE + (addInitials ? INITIALS_PRICE : 0)
 
-  const summary = [version.short, colour.name, size.label, showInitials ? `initials “${initials}”` : null].filter(Boolean).join(' · ')
-  // Only the Water-Resistant version is on sale; Waterproof always takes expressions of interest
-  const buyLink = version.available ? BUY_LINKS[`${colour.id}-${size.id}`] : null
-  const interestDetails = version.available ? `${summary} · $${price}` : `${summary} (expression of interest)`
+  const summary = [colour.name, size.label, showInitials ? `initials “${initials}”` : null].filter(Boolean).join(' · ')
+  const buyLink = BUY_LINKS[`${colour.id}-${size.id}`]
 
   return (
     <section id="collection" className="pt-24 md:pt-28 pb-28 px-6 lg:px-8 max-w-7xl mx-auto">
@@ -114,7 +90,7 @@ export default function ProductConfigurator() {
                 <img
                   key={c.id}
                   src={c.img}
-                  alt={c.id === colourId ? `${version.name} in ${c.name}` : ''}
+                  alt={c.id === colourId ? `${product.name} in ${c.name}` : ''}
                   aria-hidden={c.id !== colourId}
                   className={`absolute inset-0 w-full h-full object-contain mix-blend-multiply brightness-[1.07] contrast-[1.04] [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)] transition-all duration-700 ease-out ${
                     c.id === colourId ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.97]'
@@ -157,56 +133,20 @@ export default function ProductConfigurator() {
 
         {/* Options */}
         <Reveal delay={120}>
-          <p className="font-hand text-sunset-dark text-2xl md:text-[1.7rem] mb-2">two ways to change</p>
-          <h2 className="font-display text-5xl md:text-6xl text-driftwood font-medium leading-[1.05] mb-7">The Bommie</h2>
-
-          {/* Version picker */}
-          <div className="grid grid-cols-2 gap-3 max-w-lg mb-8" role="radiogroup" aria-label="Version">
-            {versions.map((v) => {
-              const selected = v.id === versionId
-              return (
-                <button
-                  key={v.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  onClick={() => setVersionId(v.id)}
-                  className={`text-left rounded-2xl border-2 p-4 transition-colors ${
-                    selected ? 'border-driftwood bg-sand-light' : 'border-driftwood/15 hover:border-driftwood/40'
-                  }`}
-                >
-                  <span
-                    className={`inline-block mb-2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.15em] ${
-                      v.available ? 'bg-seaglass/30 text-seaglass-dark' : 'bg-driftwood/10 text-driftwood-light'
-                    }`}
-                  >
-                    {v.status}
-                  </span>
-                  <span className="block font-display text-xl text-driftwood font-medium leading-tight">{v.short}</span>
-                  <span className="block mt-1 text-sm text-driftwood-light">{v.available ? `$${BASE_PRICE}` : 'Register interest'}</span>
-                </button>
-              )
-            })}
+          <p className="font-hand text-sunset-dark text-2xl md:text-[1.7rem] mb-2">the one &amp; only</p>
+          <h2 className="font-display text-5xl md:text-6xl text-driftwood font-medium leading-[1.05] mb-4">{product.name}</h2>
+          <div className="flex items-baseline gap-3 mb-6">
+            <p className="font-display text-3xl font-semibold text-driftwood tabular-nums">${price}</p>
+            {addInitials && <p className="text-sm text-driftwood-light">includes initials +${INITIALS_PRICE}</p>}
           </div>
-
-          <p className="font-display text-2xl md:text-[1.7rem] text-driftwood leading-snug mb-3">{version.blurb}</p>
-          <p className="text-driftwood-light leading-[1.8] mb-6 max-w-lg">{version.pitch}</p>
-          <div className="flex items-baseline gap-3 mb-10">
-            {version.available ? (
-              <>
-                <p className="font-display text-3xl font-semibold text-driftwood tabular-nums">${price}</p>
-                {addInitials && <p className="text-sm text-driftwood-light">includes initials +${INITIALS_PRICE}</p>}
-              </>
-            ) : (
-              <p className="font-display text-2xl font-medium text-driftwood-light">Coming soon</p>
-            )}
-          </div>
+          <p className="font-display text-2xl md:text-[1.7rem] text-driftwood leading-snug mb-3">{product.blurb}</p>
+          <p className="text-driftwood-light leading-[1.8] mb-10 max-w-lg">{product.pitch}</p>
 
           <div className="space-y-9">
             {/* Colour */}
             <fieldset>
               <legend className="sr-only">Colour</legend>
-              <OptionLabel value={colour.name}>{version.available ? 'Colour' : 'Preferred colour'}</OptionLabel>
+              <OptionLabel value={colour.name}>Colour</OptionLabel>
               <div className="flex gap-4" role="radiogroup" aria-label="Colour">
                 {colours.map((c) => (
                   <button
@@ -227,7 +167,7 @@ export default function ProductConfigurator() {
             {/* Size */}
             <fieldset>
               <legend className="sr-only">Size</legend>
-              <OptionLabel value={size.fit}>{version.available ? 'Size' : 'Preferred size'}</OptionLabel>
+              <OptionLabel value={size.fit}>Size</OptionLabel>
               <div className="grid grid-cols-3 gap-2 sm:gap-3 max-w-md" role="radiogroup" aria-label="Size">
                 {sizes.map((s) => (
                   <button
@@ -314,7 +254,7 @@ export default function ProductConfigurator() {
               aria-haspopup="dialog"
               className="w-full flex items-center justify-between gap-3 bg-driftwood text-sand pl-8 pr-3 py-3 rounded-full text-base font-semibold hover:bg-sunset-dark transition-colors group max-w-md"
             >
-              {version.available ? `Register interest · $${price}` : 'Register interest'}
+              Register interest · ${price}
               <span className="w-10 h-10 rounded-full bg-sand text-driftwood flex items-center justify-center group-hover:-rotate-45 transition-transform duration-300">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
               </span>
@@ -322,21 +262,14 @@ export default function ProductConfigurator() {
             )}
             {!buyLink && (
               <>
-                <InterestModal
-                  open={interestOpen}
-                  onClose={() => setInterestOpen(false)}
-                  details={interestDetails}
-                  productName={version.name}
-                />
-                <p className="font-hand text-xl text-sunset-dark mt-3">
-                  {version.available ? 'early sign-ups get 10% off' : 'be first in line when it drops'}
-                </p>
+                <InterestModal open={interestOpen} onClose={() => setInterestOpen(false)} details={`${summary} · $${price}`} />
+                <p className="font-hand text-xl text-sunset-dark mt-3">first drop: 10% off for early sign-ups</p>
               </>
             )}
           </div>
 
           <ul className="mt-10 grid sm:grid-cols-2 gap-x-6 gap-y-3">
-            {version.perks.map((perk) => (
+            {product.perks.map((perk) => (
               <li key={perk} className="flex items-center gap-3 text-sm text-driftwood">
                 <svg className="w-5 h-5 shrink-0 text-seaglass-dark" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M2 10 Q5 6 8 10 T14 10 T20 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
