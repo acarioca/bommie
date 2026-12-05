@@ -5,15 +5,15 @@ import ponchoRed from '../assets/poncho/bommie-red.png'
 import { Reveal, Topo } from './Art'
 import InterestModal from './InterestModal'
 
-const BASE_PRICE = 98
+const BASE_PRICE = 89 // AUD, must match the Stripe Payment Links (all sizes incl. Kids)
 // Embroidered initials are built but hidden for now; flip to true to bring them back
 const INITIALS_ENABLED = false
 const INITIALS_PRICE = 10 // placeholder: confirm real personalisation price
 
 const colours = [
   { id: 'ocean', name: 'Ocean Blue', img: ponchoBlue, swatch: 'bg-[#1d4a5c]', tint: 'bg-[#d6e6e0]', note: 'our first love' },
-  { id: 'midnight', name: 'Midnight', img: ponchoDark, swatch: 'bg-[#3a3a38]', tint: 'bg-sand-dark', note: 'dawn patrol pick' },
-  { id: 'crimson', name: 'Crimson', img: ponchoRed, swatch: 'bg-[#c4161c]', tint: 'bg-[#f3d5c2]', note: 'sunset session' },
+  { id: 'teal', name: 'Turtle Teal', img: ponchoDark, swatch: 'bg-[#1f6b66]', tint: 'bg-[#cfe4de]', note: 'dawn patrol pick' },
+  { id: 'urchin', name: 'Urchin Red', img: ponchoRed, swatch: 'bg-[#c4161c]', tint: 'bg-[#f3d5c2]', note: 'sunset session' },
 ]
 
 /*
@@ -27,12 +27,14 @@ const BUY_LINKS = {
   'ocean-kids': env.STRIPE_PAYMENT_LINK_OCEANBLUE_KIDS,
   'ocean-sm': env.STRIPE_PAYMENT_LINK_OCEANBLUE_SM,
   'ocean-lxl': env.STRIPE_PAYMENT_LINK_OCEANBLUE_XL,
-  'midnight-kids': env.STRIPE_PAYMENT_LINK_MIDNIGHT_KIDS,
-  'midnight-sm': env.STRIPE_PAYMENT_LINK_MIDNIGHT_SM,
-  'midnight-lxl': env.STRIPE_PAYMENT_LINK_MIDNIGHT_XL,
-  'crimson-kids': env.STRIPE_PAYMENT_LINK_CRIMSON_KIDS,
-  'crimson-sm': env.STRIPE_PAYMENT_LINK_CRIMSON_SM,
-  'crimson-lxl': env.STRIPE_PAYMENT_LINK_CRIMSON_XL,
+  // Turtle Teal (the Stripe link variables still use its old name, MIDNIGHT)
+  'teal-kids': env.STRIPE_PAYMENT_LINK_MIDNIGHT_KIDS,
+  'teal-sm': env.STRIPE_PAYMENT_LINK_MIDNIGHT_SM,
+  'teal-lxl': env.STRIPE_PAYMENT_LINK_MIDNIGHT_XL,
+  // Sea Urchin (the Stripe link variables still use its old name, CRIMSON)
+  'urchin-kids': env.STRIPE_PAYMENT_LINK_CRIMSON_KIDS,
+  'urchin-sm': env.STRIPE_PAYMENT_LINK_CRIMSON_SM,
+  'urchin-lxl': env.STRIPE_PAYMENT_LINK_CRIMSON_XL,
 }
 
 // Sizes match the Stripe links. The fit guides are placeholders: confirm before launch
@@ -55,8 +57,8 @@ const versions = [
     available: true,
     blurb: 'Change anywhere, stay comfortable.',
     pitch:
-      'A soft, lightweight change robe that’s slightly water resistant, ideal for light moisture. It packs into a bag and works as a cover for cars and cafés. Built for the everyday.',
-    perks: ['Soft & lightweight', 'Slightly water resistant', 'Packs into a bag', 'Car & café seat cover'],
+      'A soft, lightweight change robe that’s waterproof, packs into a bag and works as a cover for cars and cafés. Built for the everyday.',
+    perks: ['Soft & lightweight', 'Waterproof', 'Packs into a bag', 'Car & café seat cover'],
   },
   {
     id: 'waterproof',
