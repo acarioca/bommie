@@ -41,12 +41,12 @@ export default function ContactView({ open, onClose }) {
       aria-labelledby="contact-view-title"
       className="contact-view m-0 ml-auto h-dvh max-h-none w-full max-w-none sm:max-w-lg bg-ocean-dark p-0 overflow-y-auto backdrop:bg-ocean-dark/50 backdrop:backdrop-blur-sm"
     >
-      <div className="relative min-h-full px-6 sm:px-10 pt-20 pb-10 flex flex-col">
+      <div className="relative min-h-full px-6 sm:px-10 pt-[calc(5rem+env(safe-area-inset-top,0px))] pb-[max(2.5rem,env(safe-area-inset-bottom,0px))] flex flex-col">
         <Topo className="absolute inset-0 w-full h-full opacity-10 pointer-events-none" color="#8fb9a8" variant={3} />
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-6 right-6 w-10 h-10 rounded-full text-sand/70 hover:text-sand hover:bg-sand/10 flex items-center justify-center transition-colors"
+          className="absolute top-[calc(1.5rem+env(safe-area-inset-top,0px))] right-6 w-10 h-10 rounded-full text-sand/70 hover:text-sand hover:bg-sand/10 flex items-center justify-center transition-colors"
           aria-label="Close contact form"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

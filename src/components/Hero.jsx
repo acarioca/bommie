@@ -257,7 +257,7 @@ export default function Hero() {
         <button
           type="button"
           onClick={togglePlay}
-          className="absolute z-10 top-6 right-6 w-9 h-9 rounded-full bg-sand/80 backdrop-blur-md text-driftwood shadow-sm hover:bg-sand transition-colors flex items-center justify-center"
+          className="absolute z-10 top-[calc(1.5rem+env(safe-area-inset-top,0px))] right-6 w-9 h-9 rounded-full bg-sand/80 backdrop-blur-md text-driftwood shadow-sm hover:bg-sand transition-colors flex items-center justify-center"
           aria-label={playing ? 'Pause background video' : 'Play background video'}
         >
           {playing ? (

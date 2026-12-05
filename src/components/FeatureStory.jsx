@@ -31,9 +31,9 @@ const FEATURES = [
     origin: '50% 40%',
   },
   {
-    kicker: 'Zipped waterproof pockets',
+    kicker: 'Oversized zipped pockets',
     title: 'Keys, phone, wallet. Sorted.',
-    body: 'Oversized zipped pockets, fully waterproof-lined, keep your things dry, sand-free and secure while you’re in the lineup.',
+    body: 'Oversized zipped pockets, fully water resistant, keep your things dry, sand-free and secure while you’re in the lineup.',
     img: ponchoRed,
     tint: 'bg-[#f3d5c2]',
     zoom: 2.3,
@@ -109,7 +109,7 @@ export default function FeatureStory() {
 
         <div className="md:grid md:grid-cols-2 md:gap-20">
           {/* Pinned image (sticky on every screen size; on phones it gets a backing so text slides under cleanly) */}
-          <div className="sticky top-16 md:top-[18vh] z-10 h-[calc(38svh+1.5rem)] md:h-[64vh] self-start bg-ocean-deep md:bg-transparent pt-2 pb-4 md:p-0 -mx-6 px-6 md:mx-0">
+          <div className="sticky top-[calc(4rem+env(safe-area-inset-top,0px))] md:top-[18vh] z-10 h-[calc(38svh+1.5rem)] md:h-[64vh] self-start bg-ocean-deep md:bg-transparent pt-2 pb-4 md:p-0 -mx-6 px-6 md:mx-0">
             <div className="h-full aspect-[4/5] max-w-full mx-auto">
               <FeatureImage active={active} />
             </div>

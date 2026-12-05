@@ -119,6 +119,8 @@
 /* Nav with a wavy bottom edge. The mask (not an added shape) cuts the wave, so the
    frosted blur and sand tint follow it exactly. Wave tile: 240px wide, 14px deep. */
 .nav-wave {
+  /* Extend the sand up behind the phone status bar (viewport-fit=cover), so no gap shows above the nav */
+  padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: 14px;
   -webkit-mask:
     linear-gradient(#000 0 0) top / 100% calc(100% - 13px) no-repeat,

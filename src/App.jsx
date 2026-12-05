@@ -20,7 +20,7 @@ const navLinks = [
 ]
 
 // Ribbon: the poncho's features, all taken from the product copy
-const ribbonWords = ['Fully waterproof', 'Folds into its own bag', 'Zipped waterproof pockets', 'Quick-dry cotton', 'Car seats stay dry', 'Born in Noosa']
+const ribbonWords = ['Folds into its own bag', 'Oversized zipped pockets', 'Quick-dry cotton', 'Car seats stay dry', 'Born in Noosa']
 
 /* Organic wave used to blend one section into the next.
    Sits on the colour of the section above and fills with the colour below. */
@@ -186,13 +186,19 @@ function App() {
       <section id="contact" className="relative pt-20 pb-24 md:pb-32 px-6 lg:px-8 bg-ocean-dark overflow-hidden">
         <Topo className="absolute inset-0 w-full h-full opacity-15" color="#8fb9a8" variant={3} />
         <Reveal className="relative max-w-2xl mx-auto text-center">
-          <Eyebrow light>expression of interest</Eyebrow>
-          <h2 className="font-display text-5xl md:text-7xl text-sand font-medium mb-6">Want a Bommie?</h2>
+          <Eyebrow light>coming soon · expression of interest</Eyebrow>
+          <h2 className="font-display text-5xl md:text-7xl text-sand font-medium mb-6">Bommie Waterproof</h2>
+          <p className="font-display text-2xl md:text-3xl text-sand mb-4">Beach to car, and your car stays dry.</p>
           <p className="text-sand/75 mb-12 leading-relaxed text-base md:text-lg">
-            We're putting the finishing touches on our first drop. Register your interest to get{' '}
-            <span className="font-hand text-3xl text-sunset whitespace-nowrap">10% off</span> and be the first to know when Bommie hits the lineup.
+            Our fully waterproof, car-seat-protecting version is on its way. Register your interest to get{' '}
+            <span className="font-hand text-3xl text-sunset whitespace-nowrap">10% off</span> and be first in line when it drops.
           </p>
-          <InterestForm variant="dark" source="Want a Bommie section" className="max-w-lg mx-auto" />
+          <InterestForm
+            variant="dark"
+            source="Waterproof section"
+            details="Bommie Waterproof (expression of interest)"
+            className="max-w-lg mx-auto"
+          />
           <p className="font-hand text-sand/60 text-xl mt-6">No spam, just surf. We'll only email you when it matters.</p>
         </Reveal>
       </section>
